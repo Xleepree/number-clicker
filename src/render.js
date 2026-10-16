@@ -547,11 +547,29 @@ NC.Render.splashScreen = function() {
     }, 3000);
 }
 
+NC.Render.beginObservingPointsText = function() {
+    const boxNode = NC.Render.getId(NC.RenderRegistry.elements.button.pointsBox);
+    const textNode = NC.Render.getId(NC.RenderRegistry.elements.textfield.points);
+    new ResizeObserver(NC.Render.fitPointsText).observe(boxNode);
+    new ResizeObserver(NC.Render.fitPointsText).observe(textNode);
+}
+NC.Render.fitPointsText = function() { 
+    const boxNode = NC.Render.getId(NC.RenderRegistry.elements.button.pointsBox);
+    const textNode = NC.Render.getId(NC.RenderRegistry.elements.textfield.points);
+    const availableSpace = boxNode.clientWidth;
+    const textWidth = textNode.scrollWidth;
+    if (textWidth > availableSpace) {
+        const currentSize = parseFloat(getComputedStyle(textNode).fontSize);
+        textNode.style.fontSize = `${currentSize * availableSpace / textWidth}px`;
+    }
+}
+
 NC.Render.initialFlush = function() {
     NC.Render.theme();
     NC.Render.points();
     NC.Render.version();
     NC.Render.clickPower();
     NC.Render.saveSlot();
+    NC.Render.beginObservingPointsText();
     return NC.Logs.internalMessage("Performed initial render");
 }
