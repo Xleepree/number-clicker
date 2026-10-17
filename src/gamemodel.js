@@ -128,9 +128,10 @@ NC.GameModel.store = {
         sweatshopWorker: {
             name: "sweatshop worker",
             desc: `
-                this one had made a successful escape of his workplace, however
-                we've snatched him regardless. he keeps logging pleads for help,
-                kinda annoying<br>
+                "Oh, last year we had a Chinese guy."<br>
+                "Oh yeah?"<br>
+                "Yeah, but they got him."<br>
+                "What does that mean?"<br>
                 <br>
                 gives you 99 points per second
             `,
