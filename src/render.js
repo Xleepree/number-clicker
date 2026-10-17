@@ -560,7 +560,9 @@ NC.Render.fitPointsText = function() {
     const textWidth = textNode.scrollWidth;
     if (textWidth > availableSpace) {
         const currentSize = parseFloat(getComputedStyle(textNode).fontSize);
-        textNode.style.fontSize = `${currentSize * availableSpace / textWidth}px`;
+        const newSize = currentSize * availableSpace / textWidth;
+        textNode.style.fontSize = `${newSize}px`;
+        if (newSize < 45) { textNode.style.webkitTextStrokeWidth = "1px"; }
     }
 }
 

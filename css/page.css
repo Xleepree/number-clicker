@@ -59,11 +59,7 @@ body {
     color: black;
     font-family: var(--font-family);
     font-size: 8em;
-    text-shadow:
-        -4px -4px 0 #fff,
-        4px -4px 0 #fff,
-        -4px  4px 0 #fff,
-        4px  4px 0 #fff;
+    -webkit-text-stroke: 3px white;
 }
 #page_pointsBoxGradient {
     background: conic-gradient(#fff227, #fff8e7, #84adff, #3e7fff, #ff6803, #ffa500, #fff227);
