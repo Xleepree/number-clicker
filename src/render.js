@@ -117,7 +117,7 @@ NC.Render.clickPower = function() {
     clickPower == 1 ? clickPowerString = `1 pt.` : clickPowerString = `${clickPower} pts.`;
     for (const element of Object.values(NC.RenderRegistry.elementGroups.clickPower)) {
         if (!NC.Render.getId(element)) { return; }
-        NC.Render.getId(element).innerText = clickPower;
+        NC.Render.getId(element).innerText = clickPower.toLocaleString("en-US");
     }
 }
 
@@ -252,49 +252,49 @@ NC.Render.achievements = function() {
 NC.Render.statPoints = function() {
     const node = NC.Render.getId(NC.RenderRegistry.elements.textfield.statPoints);
     if (!node) { return; }
-    node.innerText = NC.GameModel.core.points;
+    node.innerText = NC.GameModel.core.points.toLocaleString("en-US");
 }
 
 NC.Render.statClickPower = function() {
     const node = NC.Render.getId(NC.RenderRegistry.elements.textfield.statClickPower);
     if (!node) { return; }
-    node.innerText = NC.GameModel.core.clickPower;
+    node.innerText = NC.GameModel.core.clickPower.toLocaleString("en-US");
 }
 
 NC.Render.autoclickerPower = function() {
     const node = NC.Render.getId(NC.RenderRegistry.elements.textfield.autoclickerPower);
     if (!node) { return; }
-    node.innerText = NC.GameModel.core.autoclickerPower;
+    node.innerText = NC.GameModel.core.autoclickerPower.toLocaleString("en-US");
 }
 
 NC.Render.gamblesWon = function() {
     const node = NC.Render.getId(NC.RenderRegistry.elements.textfield.gamblesWon);
     if (!node) { return; }
-    node.innerText = NC.GameModel.core.gamblesWon;
+    node.innerText = NC.GameModel.core.gamblesWon.toLocaleString("en-US");
 }
 
 NC.Render.gamblingPointsWon = function() {
     const node = NC.Render.getId(NC.RenderRegistry.elements.textfield.gamblingPointsWon);
     if (!node) { return; }
-    node.innerText = NC.GameModel.core.gamblingPointsWon;
+    node.innerText = NC.GameModel.core.gamblingPointsWon.toLocaleString("en-US");
 }
 
 NC.Render.pointsSpent = function() {
     const node = NC.Render.getId(NC.RenderRegistry.elements.textfield.pointsSpent);
     if (!node) { return; }
-    node.innerText = NC.GameModel.core.pointsSpent;
+    node.innerText = NC.GameModel.core.pointsSpent.toLocaleString("en-US");
 }
 
 NC.Render.gamblesLost = function() {
     const node = NC.Render.getId(NC.RenderRegistry.elements.textfield.gamblesLost);
     if (!node) { return; }
-    node.innerText = NC.GameModel.core.gamblesLost;
+    node.innerText = NC.GameModel.core.gamblesLost.toLocaleString("en-US");
 }
 
 NC.Render.gamblingPointsLost = function() {
     const node = NC.Render.getId(NC.RenderRegistry.elements.textfield.gamblingPointsLost);
     if (!node) { return; }
-    node.innerText = NC.GameModel.core.gamblingPointsLost;
+    node.innerText = NC.GameModel.core.gamblingPointsLost.toLocaleString("en-US");
 }
 
 NC.Render.flushAllStats = function() {
@@ -495,7 +495,7 @@ NC.Render.flushStoreItem = function(itemInfo) {
     } else if (object.available === true) {
         node.classList.remove("store-menu-container-unavailable");
     }
-    priceNode.innerText = object.price;
+    priceNode.innerText = object.price.toLocaleString("en-US");
 }
 
 NC.Render.gamblingStats = function() {
