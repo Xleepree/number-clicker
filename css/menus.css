@@ -87,6 +87,7 @@
     text-align: left;
     margin-bottom: 1em;
     font-family: var(--font-family);
+    word-break: break-all;
 }
 .game-menu-container-header {
     max-width: 100%;
@@ -109,6 +110,7 @@
     padding: 1em;
     color: var(--container-text-color);
     margin-bottom: 1em;
+    word-break: normal !important;
 }
 .achievements-menu-container-locked {
     opacity: 50%;
