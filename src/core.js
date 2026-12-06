@@ -1,5 +1,5 @@
 window.NC = {};
-NC.version = "0.1.3";
+NC.version = "0.1.4";
 
 NC.initializeDomain = function(domainName) {
     if (NC[domainName]) {
