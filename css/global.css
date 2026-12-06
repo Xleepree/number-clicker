@@ -158,6 +158,12 @@ a:active {
     animation: container-reject 700ms;
 }
 
+@property --radius {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+
 h1, h2, h3, h4, h5, h6 {
     margin: 0;
 }

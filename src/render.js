@@ -534,16 +534,15 @@ NC.Render.cursorCrackEffect = function(action) {
 
 NC.Render.splashScreen = function() {
     const splashRegistryNode = NC.RenderRegistry.elements.page.splashScreen;
-    const splashLogoRegistryNode = NC.RenderRegistry.elements.page.splashScreenLogo;
     let elem = document.createElement("div");
     elem.id = splashRegistryNode.id;
     elem.innerHTML = NC.HTML.constants.splashScreen;
     document.body.appendChild(elem);
     setTimeout(() => {
-        elem.style.opacity = "0";
+        elem.classList.add("reveal");
         setTimeout(() => {
             elem.remove();
-        }, 500);
+        }, 2000);
     }, 3000);
 }
 

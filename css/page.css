@@ -92,11 +92,19 @@ body {
     background: black;
     user-select: none;
     z-index: 6;
-    transition: opacity 500ms ease-in-out;
     display: flex;
     justify-content: center;
     align-items: center;
-    user-select: none;
+    --radius: 0px;
+    mask-image: radial-gradient(
+        circle at center,
+        transparent var(--radius),
+        black calc(var(--radius) + 1px)
+    );
+    transition: --radius 1500ms cubic-bezier(1, 0, 1, 0.2);
+}
+#page_splashScreen.reveal {
+    --radius: 150vmax;
 }
 #page_splashScreenLogo {
     max-width: 20em;
