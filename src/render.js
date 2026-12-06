@@ -558,11 +558,20 @@ NC.Render.fitPointsText = function() {
     const textNode = NC.Render.getId(NC.RenderRegistry.elements.textfield.points);
     const availableSpace = boxNode.clientWidth;
     const textWidth = textNode.scrollWidth;
+    const currentSize = parseFloat(getComputedStyle(textNode).fontSize);
+    const newSize = currentSize * availableSpace / textWidth;
     if (textWidth > availableSpace) {
-        const currentSize = parseFloat(getComputedStyle(textNode).fontSize);
-        const newSize = currentSize * availableSpace / textWidth;
         textNode.style.fontSize = `${newSize}px`;
+        if (newSize < 65) { textNode.style.webkitTextStrokeWidth = "2px"; }
         if (newSize < 45) { textNode.style.webkitTextStrokeWidth = "1px"; }
+    } else if (availableSpace > textWidth) {
+        if (currentSize <= 128) { 
+            textNode.style.fontSize = "8em"; 
+        } else {
+            textNode.style.fontSize = `${newSize}px`;
+        }
+        if (newSize > 65) { textNode.style.webkitTextStrokeWidth = "3px"; }
+        if (newSize > 45) { textNode.style.webkitTextStrokeWidth = "2px"; }
     }
 }
 
