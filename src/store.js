@@ -57,6 +57,7 @@ NC.Store.general = {
                 itemInfo: storeObject.itemInfo
             });
         } else {
+            NC.GameModel.core.fentanylUsed = true;
             NC.Points.spendPoints(storeObject.price);
             NC.GameModel.core.clickPower *= 2;
             NC.Events.Signals.emit(NC.Events.events.gameModel.clickPowerUpdated);
@@ -156,6 +157,7 @@ NC.Store.general = {
                 itemInfo: storeObject.itemInfo
             });
         } else {
+            NC.GameModel.core.cursorCrackUsed = true;
             NC.Points.spendPoints(storeObject.price);
             NC.Store.setAvailability(storeObject, false);
             const startClickPower = NC.GameModel.core.clickPower;

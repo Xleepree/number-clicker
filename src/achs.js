@@ -101,7 +101,7 @@ NC.Achs.check = function() {
         NC.Achs.achievement(NC.GameModel.achievements.fentanyl);
     }
     if (NC.GameModel.core.cursorCrackUsed == true) {
-        NC.Achs.achievement(NC.GameModel.achievements.cursorCrackUsed);
+        NC.Achs.achievement(NC.GameModel.achievements.cursorCrack);
     }
     if (isNaN(NC.GameModel.core.points)) {
         NC.Achs.achievement(NC.GameModel.achievements.achNaN);
